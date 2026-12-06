@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca personal de HTML, CSS y JavaScript con ejemplos prácticos.">
+  <title>DevLibrary | Biblioteca HTML y CSS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DevLibrary, inicio">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span>Dev<span class="brand-accent">Library</span></span>
+    </a>
+    <div class="topbar-note">Tu biblioteca personal de desarrollo web</div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">BIBLIOTECA</div>
+      <button class="nav-item active" data-category="todos"><span>⌂</span> Todo el contenido</button>
+      <div class="nav-group-label">HTML</div>
+      <button class="nav-item" data-category="html-estructura"><span>▤</span> Estructura</button>
+      <button class="nav-item" data-category="html-texto"><span>¶</span> Textos y enlaces</button>
+      <button class="nav-item" data-category="html-formularios"><span>▣</span> Formularios</button>
+      <button class="nav-item" data-category="html-semantica"><span>◈</span> Semántica</button>
+      <div class="nav-group-label">CSS</div>
+      <button class="nav-item" data-category="css-selectores"><span>⌘</span> Selectores</button>
+      <button class="nav-item" data-category="css-estilos"><span>◐</span> Colores y texto</button>
+      <button class="nav-item" data-category="css-modelo"><span>▱</span> Modelo de caja</button>
+      <button class="nav-item" data-category="css-layout"><span>▦</span> Flexbox y Grid</button>
+      <button class="nav-item" data-category="css-efectos"><span>✧</span> Efectos y estados</button>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Biblioteca en construcción</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">CENTRO DE CONSULTA</p>
+          <h1>Aprende. Consulta. <span>Construye.</span></h1>
+          <p class="welcome-copy">Guarda y consulta estructuras de HTML y CSS con explicaciones, ejemplos y resultados visuales.</p>
+        </div>
+        <div class="welcome-symbol" aria-hidden="true">&lt; / &gt;</div>
+      </section>
+
+      <section class="toolbar" aria-label="Buscar en la biblioteca">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Buscar: cursor, flexbox, botón, formulario..." autocomplete="off">
+          <kbd>CTRL K</kbd>
+        </label>
+        <select id="typeFilter" aria-label="Filtrar por tecnología">
+          <option value="todos">HTML y CSS</option>
+          <option value="HTML">Solo HTML</option>
+          <option value="CSS">Solo CSS</option>
+        </select>
+      </section>
+
+      <section class="quick-stats" aria-label="Resumen de contenido">
+        <div class="stat-card"><span class="stat-number" id="totalCount">0</span><span class="stat-label">Recursos</span></div>
+        <div class="stat-card"><span class="stat-number">02</span><span class="stat-label">Tecnologías</span></div>
+        <div class="stat-card"><span class="stat-number">∞</span><span class="stat-label">Posibilidades</span></div>
+      </section>
+
+      <section class="content-heading">
+        <div>
+          <p class="eyebrow">EXPLORA LOS RECURSOS</p>
+          <h2 id="sectionTitle">Todo el contenido</h2>
+        </div>
+        <span class="result-count" id="resultCount">0 resultados</span>
+      </section>
+
+      <section class="resource-grid" id="resourceGrid" aria-live="polite"></section>
+
+      <section class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">⌕</div>
+        <h3>No encontramos ese recurso</h3>
+        <p>Prueba con otra palabra o selecciona una categoría diferente.</p>
+      </section>
+
+      <footer class="footer">
+        <span>DevLibrary · Hecha para aprender practicando</span>
+        <span>HTML · CSS · JavaScript</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="detail-dialog" id="detailDialog">
+    <div class="dialog-header">
+      <div>
+        <span class="tag" id="detailTag">CSS</span>
+        <h2 id="detailTitle">Nombre del recurso</h2>
+      </div>
+      <button class="icon-button" id="closeDialog" aria-label="Cerrar">×</button>
+    </div>
+    <p class="detail-description" id="detailDescription"></p>
+    <div class="detail-meta">
+      <div><strong>¿Cuándo usarlo?</strong><p id="detailWhen"></p></div>
+      <div><strong>Recuerda</strong><p id="detailTip"></p></div>
+    </div>
+    <div class="code-heading"><strong>Ejemplo de código</strong><button class="copy-button" id="copyDetail">Copiar código</button></div>
+    <pre class="code-panel"><code id="detailCode"></code></pre>
+    <div class="preview-heading"><strong>Vista previa</strong><span>Ejemplo visual</span></div>
+    <div class="preview-panel" id="detailPreview"></div>
+  </dialog>
+</body>
+</html>
